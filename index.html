@@ -1,616 +1,458 @@
-<!DOCTYPE html>
-<html lang="es | en">
+from pathlib import Path
+
+html = r'''<!DOCTYPE html>
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title> Marileisi Arias | Artista Visual Dominicana
-    </title>
-    <link href='https://fonts.googleapis.com/css?family=Cinzel' rel='stylesheet'>
-    <meta name="description" content="Marileisi Arias es una artista visual dominicana cuya práctica explora la memoria emocional, la vulnerabilidad y los estados internos a través de la pintura, el dibujo, el collage y procesos experimentales.">
-    <style>
-        /* Estilo general */
-        body {
-            font-family: 'Cinzel';font-size: 22px;
-            margin: 0;
-            padding: 0;
-            background-color: #fff;
-            box-sizing: border-box;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marileisi Arias | Artista Visual Dominicana</title>
+  <meta name="description" content="Marileisi Arias es una artista visual dominicana. Explora su obra en pintura, dibujo, collage, fotografía, ensamblaje y muralismo.">
+  <link href="https://fonts.googleapis.com/css?family=Cinzel" rel="stylesheet">
 
+  <style>
+    * { box-sizing: border-box; }
 
+    body {
+      font-family: 'Cinzel', serif;
+      font-size: 22px;
+      margin: 0;
+      padding: 0;
+      background: #fff;
+      color: #000;
+    }
 
-        /* Contenedor principal */
-        .container {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            margin: 10px;
-    margin-top: 60px;
+    .container {
+      display: flex;
+      align-items: flex-start;
+      gap: 24px;
+      min-height: 100vh;
+      margin: 0;
+      padding: 60px 20px 30px;
+    }
 
-        }
+    .sidebar {
+      flex: 0 0 220px;
+      padding: 20px;
+      margin-top: 30px;
+    }
 
-        /* Menú lateral */
-        .sidebar {
-            
-            width: 20%;
-            padding: 20px;
-            margin-top: 30px;
-        }
+    .sidebar h1 {
+      margin: 0 0 30px;
+      font-size: 22px;
+      font-weight: 600;
+    }
 
-        .sidebar h1 {
-            font-size:medium;
-            margin-bottom: 30px;
-            font-family: 'Cinzel';font-size: 22px;
-            font-weight: 600;
-        }
-         
-.sidebar ul{
-    list-style: none;
-    padding: 0;
-}
+    .sidebar ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
 
+    .sidebar a {
+      display: block;
+      margin-bottom: 10px;
+      color: #000;
+      text-decoration: none;
+      cursor: pointer;
+      font-size: 12px;
+    }
 
-        .sidebar a {
-            display: block;
-            text-decoration: none;
-            color: black;
-            margin-bottom: 10px ;
-            cursor: pointer;
-            font-size: 12px;
-        }
+    .sidebar a:hover,
+    .sidebar a:focus-visible {
+      opacity: .6;
+    }
 
-        .sidebar a:hover {
-            font-weight:lighter;
-        }
-
-        .sidebar p {
-        margin-top: 35px;
+    .language-switch {
+      display: flex;
+      gap: 8px;
+      margin: 28px 0 0;
+      font-family: Arial, sans-serif;
       font-size: 11px;
-      color:dimgrey;
+    }
 
-        }
+    .language-switch button {
+      border: 0;
+      padding: 0;
+      background: transparent;
+      color: #777;
+      font: inherit;
+      cursor: pointer;
+    }
 
- .social-icons  {
-    display: flex;
-    flex-direction: row;
-    color: #000;
-    margin: 0px;
-    
-}
+    .language-switch button[aria-pressed="true"] {
+      color: #000;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
 
-.social-icons a{
-margin: 2px;
-
-}
-
-  /* Contenido principal */
-  .content {
-            flex-grow: 1;
-            padding: 20px;
-        }
-
-        section {
-            display: none;
-        }
-
-        section.active {
-            display: block;
-        }
-
-
-        /* Galería */
-       .gallery {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 40px;
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 20px;
-}
-
-
-
-        .gallery figure {
-    margin: 0;
-    
-    text-align: center;
-}
-
-        .gallery img {
-    width: 100%;
-    max-width: 300px;
-    height: 320px;
-    object-fit: cover;
-    display: block;
-    margin: 0 auto;
-}
-            
-
-
-        .gallery figcaption {
-            
-            margin-top: 20px;
-            font-size: 14px;
-            color: #333;
-            
-        }
-
-    /* Estilos para secciones */
-    section h2 {
-            margin-bottom: 15px;
-        }
-
-        form {
-            
-            flex-direction: column;
-            gap: 10px;
-            max-width: 400px;
-        }
-
-        input, textarea, button {
-            padding: 8px;
-            font-size: 14px;
-        }
-
-        button {
-            background-color: black;
-            color: white;
-            border: none;
-            cursor: pointer;
-        }
-
-        button:hover {
-            background-color: gray;
-        }
- 
-        #contacto input, 
-#contacto textarea, 
-#contacto button {
-    width: 100%;                  /* Cada campo ocupa todo el ancho */
-    font-size: 14px;              /* Aumenta el tamaño del texto */
-    padding: 10px;                /* Espacio interno de los campos */
-    margin-bottom: 10px;          /* Espaciado entre campos */
-}
-
-    </style>
-</head>
-<body>
-  
-
-<!-- Contenedor Principal -->
-<div class="container">
-    <!-- Menú lateral -->
-    <div class="sidebar">
-        <ul>
-        <h1>MARILEISI  ARIAS</h1>
-        
-        <li><a href="#work" class="nav-link">WORK</a></li>
- <li><a href="#biography
-" class="nav-link">BIO</a></li>
-    <li><a href="#statement" class="nav-link">STATEMENT</a></li> 
-      <li><a href="#cv" class="nav-link">CV</a></li>
-       <li><a href="#contacto" class="nav-link">CONTACT</a></li>
-    </ul>
-
-        <p>© Marileisi Arias,2027.</p>
- 
-          
-            
-
-             <div class="social-icons">
-                
-        <a href="https://www.instagram.com/marileisiariasart?igsh=dHBqbTRkNmd2OTIw"><img src="instagram.ico" alt="instagram" width="19px"></a>
-        <a href="#"><img src="gmail_icon-icons.com_59877.ico" alt="gmail" width="19px"  ></a>
-        <a href="#"><img src="1492718748-share_83604.ico" alt="share" width="19px"></a>
-
-    </div>
-            </div>
-
-
-        <!-- Galería -->
-        <div class="content">
-            <section id="work" class="active">
-                
-                <div class="gallery">
-
-            <figure>
-                <img src="retrato bowie 2.jpg" alt="sin titulo">
-                <figcaption>RETRATOS</figcaption>
-            </figure>
-            <figure>
-                <img src="retrato bowie.jpg" alt="sin titulo">
-                <figcaption>Sin título</figcaption>
-            </figure>
-            <figure>
-                <img src="retrato inventado.jpg" alt="sin titulo">
-                <figcaption>Sin título</figcaption>
-            </figure>
-            <figure>
-                <img src="retrato señor zona colonial.jpg" alt="sin titulo">
-                <figcaption>Sin título</figcaption>
-            </figure>
-            <figure>
-                <img src="pintura.jpg" alt="sin titulo">
-                <figcaption>Sin título</figcaption>
-            </figure>
-            <figure>
-                <img src="retrato 55.jpg" alt="sin titulo">
-                <figcaption>Sin título</figcaption>
-            </figure>
-        </div>
-            </section>
-
-  <!-- Sección CV -->
-  <section id="cv">
-    <h2>Currículum Vitae</h2>
-    <p> <!DOCTYPE html>
-<html lang="es | en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title> Marileisi Arias | Artista Visual Dominicana
-    </title>
-    <link href='https://fonts.googleapis.com/css?family=Cinzel' rel='stylesheet'>
-    <meta name="description" content="Marileisi Arias es una artista visual dominicana cuya práctica explora la memoria emocional, la vulnerabilidad y los estados internos a través de la pintura, el dibujo, el collage y procesos experimentales.">
-    <style>
-        /* Estilo general */
-        body {
-            font-family: 'Cinzel';font-size: 22px;
-            margin: 0;
-            padding: 0;
-            background-color: #fff;
-            box-sizing: border-box;
-        }
-
-
-
-        /* Contenedor principal */
-        .container {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            margin: 10px;
-    margin-top: 60px;
-
-        }
-
-        /* Menú lateral */
-        .sidebar {
-            
-            width: 20%;
-            padding: 20px;
-            margin-top: 30px;
-        }
-
-        .sidebar h1 {
-            font-size:medium;
-            margin-bottom: 30px;
-            font-family: 'Cinzel';font-size: 22px;
-            font-weight: 600;
-        }
-         
-.sidebar ul{
-    list-style: none;
-    padding: 0;
-}
-
-
-        .sidebar a {
-            display: block;
-            text-decoration: none;
-            color: black;
-            margin-bottom: 10px ;
-            cursor: pointer;
-            font-size: 12px;
-        }
-
-        .sidebar a:hover {
-            font-weight:lighter;
-        }
-
-        .sidebar p {
-        margin-top: 35px;
+    .sidebar .copyright {
+      margin-top: 35px;
+      font-family: Arial, sans-serif;
       font-size: 11px;
-      color:dimgrey;
+      color: dimgrey;
+    }
 
-        }
+    .social-icons {
+      display: flex;
+      flex-direction: row;
+      gap: 5px;
+      margin-top: 12px;
+    }
 
- .social-icons  {
-    display: flex;
-    flex-direction: row;
-    color: #000;
-    margin: 0px;
-    
-}
+    .social-icons a { display: inline-flex; margin: 0; }
+    .social-icons img { width: 19px; height: 19px; }
 
-.social-icons a{
-margin: 2px;
+    .content {
+      flex: 1;
+      min-width: 0;
+      padding: 20px;
+    }
 
-}
+    section { display: none; }
+    section.active { display: block; }
 
-  /* Contenido principal */
-  .content {
-            flex-grow: 1;
-            padding: 20px;
-        }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 40px;
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
 
-        section {
-            display: none;
-        }
+    .gallery figure {
+      min-width: 0;
+      margin: 0;
+      text-align: center;
+    }
 
-        section.active {
-            display: block;
-        }
+    .gallery img {
+      display: block;
+      width: 100%;
+      height: 320px;
+      object-fit: contain;
+      margin: 0 auto;
+    }
 
+    .gallery figcaption {
+      margin-top: 20px;
+      font-size: 14px;
+      color: #333;
+    }
 
-        /* Galería */
-       .gallery {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 40px;
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 20px;
-}
-
-
-
-        .gallery figure {
-    margin: 0;
-    
-    text-align: center;
-}
-
-        .gallery img {
-    width: 100%;
-    max-width: 300px;
-    height: 320px;
-    object-fit: cover;
-    display: block;
-    margin: 0 auto;
-}
-            
-
-        }
-
-        .gallery figcaption {
-            
-            margin-top: 20px;
-            font-size: 14px;
-            color: #333;
-            
-        }
-
-    /* Estilos para secciones */
     section h2 {
-            margin-bottom: 15px;
-        }
+      margin-bottom: 15px;
+      font-size: 22px;
+    }
 
-        form {
-            
-            flex-direction: column;
-            gap: 10px;
-            max-width: 400px;
-        }
+    .text-section {
+      max-width: 850px;
+      font-family: Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+    }
 
-        input, textarea, button {
-            padding: 8px;
-            font-size: 14px;
-        }
+    #contacto .contact-layout {
+      display: flex;
+      align-items: flex-start;
+      gap: 50px;
+      max-width: 850px;
+    }
 
-        button {
-            background-color: black;
-            color: white;
-            border: none;
-            cursor: pointer;
-        }
+    #contacto .contact-image {
+      width: 190px;
+      height: auto;
+      object-fit: cover;
+      border-radius: 5px;
+      margin: 100px 0 0 20px;
+    }
 
-        button:hover {
-            background-color: gray;
-        }
- 
-        #contacto input, 
-#contacto textarea, 
-#contacto button {
-    width: 100%;                  /* Cada campo ocupa todo el ancho */
-    font-size: 14px;              /* Aumenta el tamaño del texto */
-    padding: 10px;                /* Espacio interno de los campos */
-    margin-bottom: 10px;          /* Espaciado entre campos */
-}
+    #contact-form {
+      flex: 1;
+      max-width: 500px;
+      padding: 10px;
+      margin-top: 30px;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+    }
 
-    </style>
+    #contact-form label {
+      display: block;
+      margin: 14px 0 6px;
+    }
+
+    #contact-form input,
+    #contact-form textarea {
+      display: block;
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #bbb;
+      border-radius: 2px;
+      font: inherit;
+    }
+
+    #contact-form textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    #contact-form button {
+      margin-top: 12px;
+      padding: 10px 18px;
+      border: 0;
+      background: #000;
+      color: #fff;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    #contact-form button:hover { background: #555; }
+
+    @media (max-width: 900px) {
+      .gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 28px;
+      }
+    }
+
+    @media (max-width: 650px) {
+      .container {
+        display: block;
+        padding: 20px 12px;
+      }
+
+      .sidebar {
+        width: 100%;
+        margin: 0;
+        padding: 12px;
+      }
+
+      .sidebar h1 { margin-bottom: 18px; }
+      .sidebar ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 18px;
+      }
+      .sidebar a { margin-bottom: 4px; }
+      .language-switch { margin-top: 16px; }
+      .sidebar .copyright { margin-top: 18px; }
+      .content { padding: 12px 4px; }
+
+      .gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+        padding: 10px 0;
+      }
+
+      .gallery img { height: 220px; }
+      .gallery figcaption { margin-top: 10px; font-size: 12px; }
+
+      #contacto .contact-layout {
+        display: block;
+      }
+
+      #contacto .contact-image {
+        display: block;
+        width: min(190px, 70%);
+        margin: 20px auto;
+      }
+
+      #contact-form {
+        width: 100%;
+        margin: 20px auto;
+      }
+    }
+  </style>
 </head>
+
 <body>
-  
+  <div class="container">
+    <aside class="sidebar">
+      <h1>MARILEISI ARIAS</h1>
 
-<!-- Contenedor Principal -->
-<div class="container">
-    <!-- Menú lateral -->
-    <div class="sidebar">
+      <nav aria-label="Navegación principal">
         <ul>
-        <h1>MARILEISI  ARIAS</h1>
-        
-        <li><a href="#work" class="nav-link">WORK</a></li>
- <li><a href="#biography
-" class="nav-link">BIO
-</a></li>
-    <li><a href="#statement" class="nav-link">STATEMENT</a></li> 
-      <li><a href="#cv" class="nav-link">CV</a></li>
-       <li><a href="#contacto" class="nav-link">CONTACT</a></li>
-    </ul>
+          <li><a href="#work" class="nav-link" data-es="OBRA" data-en="WORK">OBRA</a></li>
+          <li><a href="#biography" class="nav-link" data-es="BIO" data-en="BIO">BIO</a></li>
+          <li><a href="#statement" class="nav-link" data-es="STATEMENT" data-en="STATEMENT">STATEMENT</a></li>
+          <li><a href="#cv" class="nav-link" data-es="CV" data-en="CV">CV</a></li>
+          <li><a href="#contacto" class="nav-link" data-es="CONTACTO" data-en="CONTACT">CONTACTO</a></li>
+        </ul>
+      </nav>
 
-        <p>© Marileisi Arias, 2027.</p>
- 
-          
-            
+      <div class="language-switch" aria-label="Seleccionar idioma">
+        <button type="button" class="language-button" data-language="es" aria-pressed="true">ES</button>
+        <span aria-hidden="true">|</span>
+        <button type="button" class="language-button" data-language="en" aria-pressed="false">EN</button>
+      </div>
 
-             <div class="social-icons">
-                
-        <a href="https://www.instagram.com/marileisiariasart?igsh=dHBqbTRkNmd2OTIw"><img src="instagram.ico" alt="instagram" width="19px"></a>
-        <a href="#"><img src="gmail_icon-icons.com_59877.ico" alt="gmail" width="19px"  ></a>
-        <a href="#"><img src="1492718748-share_83604.ico" alt="share" width="19px"></a>
+      <p class="copyright">© Marileisi Arias, 2027.</p>
 
-    </div>
-            </div>
+      <div class="social-icons">
+        <a href="https://www.instagram.com/marileisiariasart/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+          <img src="instagram.ico" alt="">
+        </a>
+        <!-- Sustituye el enlace # por tu dirección de correo cuando decidas publicarla. -->
+        <a href="#" aria-label="Correo electrónico">
+          <img src="gmail_icon-icons.com_59877.ico" alt="">
+        </a>
+        <a href="#" id="share-link" aria-label="Compartir página">
+          <img src="1492718748-share_83604.ico" alt="">
+        </a>
+      </div>
+    </aside>
 
-
-        <!-- Galería -->
-        <div class="content">
-            <section id="work" class="active">
-                
-                <div class="gallery">
-
-            <figure>
-                <img src="retrato bowie 2.jpg" alt="sin titulo">
-                <figcaption>RETRATOS</figcaption>
-            </figure>
-            <figure>
-                <img src="retrato bowie.jpg" alt="sin titulo">
-                <figcaption>Sin título</figcaption>
-            </figure>
-            <figure>
-                <img src="retrato inventado.jpg" alt="sin titulo">
-                <figcaption>Sin título</figcaption>
-            </figure>
-            <figure>
-                <img src="retrato señor zona colonial.jpg" alt="sin titulo">
-                <figcaption>Sin título</figcaption>
-            </figure>
-            <figure>
-                <img src="pintura.jpg" alt="sin titulo">
-                <figcaption>Sin título</figcaption>
-            </figure>
-            <figure>
-                <img src="retrato 55.jpg" alt="sin titulo">
-                <figcaption>Sin título</figcaption>
-            </figure>
+    <main class="content">
+      <section id="work" class="active">
+        <div class="gallery">
+          <figure>
+            <img src="retrato bowie 2.jpg" alt="Retrato">
+            <figcaption data-es="RETRATOS" data-en="PORTRAITS">RETRATOS</figcaption>
+          </figure>
+          <figure>
+            <img src="retrato bowie.jpg" alt="Obra sin título">
+            <figcaption data-es="Sin título" data-en="Untitled">Sin título</figcaption>
+          </figure>
+          <figure>
+            <img src="retrato inventado.jpg" alt="Obra sin título">
+            <figcaption data-es="Sin título" data-en="Untitled">Sin título</figcaption>
+          </figure>
+          <figure>
+            <img src="retrato señor zona colonial.jpg" alt="Obra sin título">
+            <figcaption data-es="Sin título" data-en="Untitled">Sin título</figcaption>
+          </figure>
+          <figure>
+            <img src="pintura.jpg" alt="Obra sin título">
+            <figcaption data-es="Sin título" data-en="Untitled">Sin título</figcaption>
+          </figure>
+          <figure>
+            <img src="retrato 55.jpg" alt="Obra sin título">
+            <figcaption data-es="Sin título" data-en="Untitled">Sin título</figcaption>
+          </figure>
         </div>
-            </section>
+      </section>
 
-  <!-- Sección CV -->
-  <section id="cv">
-    <h2>Currículum Vitae</h2>
+      <section id="cv">
+        <h2 data-es="Currículum Vitae" data-en="Curriculum Vitae">Currículum Vitae</h2>
+        <div class="text-section">
+          <p data-es="Currículum en preparación." data-en="Curriculum in preparation.">Currículum en preparación.</p>
+        </div>
+      </section>
 
-  </section>
-    
- <!-- Sección biography -->
-  <section id="biography">
-    <h2>BIO</h2>
-      <p>Marileisi Arias es una artista visual dominicana cuya práctica abarca la pintura, el dibujo, el collage, la fotografía, la escultura y el muralismo. Su trabajo explora la experiencia humana, la percepción y las transformaciones que las vivencias individuales ejercen sobre la relación con uno mismo a través de una propuesta estética que transita entre la figuración y la abstracción.Arias sitúa el cuerpo en el centro de sus búsquedas expresivas. En su producción más reciente, la madera se convierte en el soporte de proyección, permitiéndole integrar ensambles, grietas, pan de oro y múltiples capas pictóricas que expanden la presencia física y la carga simbólica de la obra. A lo largo de su trayectoria, ha proyectado su obra en diversas plataformas expositivas y proyectos públicos. Entre sus muestras colectivas se destacan: Proyecto Cerámico (2017) en la Escuela Nacional de Artes Visuales, la muestra colectiva de egresados de la Escuela Nacional de Artes Visuales (2018), Resiliencia (2019), Artista emergente invitada en el Colegio Dominicana de Artistas Plásticos (2019) y la exposición junto al colectivo Calqueado en La Palgatería (2020). En el ámbito del arte público, ha realizado intervenciones murales de relevancia, entre las que sobresalen dos murales dedicados a Rita Indiana y Susi Kite para la Fundación Mariposa DR (2019), y un mural en formato de estructura metálica para el Ministerio de Energía y Minas en Santo Domingo (2024). </p>
-      
-    
-</section>
-             <!-- Sección statement -->
-  <section id="STATEMENT">
-    <h2>STATEMENT</h2>
-      <p>El cuerpo y el gesto constituyen el punto de partida de mi trabajo visual, un territorio donde la figuración y la abstracción se entrelazan para explorar la experiencia humana y los procesos de transformación personal. Concibo la práctica artística como una indagación sobre cómo las vivencias reconfiguran la percepción de uno mismo y la relación con el entorno. En mi producción reciente, la madera asume un rol protagónico por su fuerte presencia material y simbólica. A través de ensamblajes, capas pictóricas y grietas abordo la fragilidad y la memoria. Mas que ocultar las fisuras de la superficie, las enaltezco para convertir la vulnerabilidad en un gesto de resiliencia. Así, la obra se transforma en un espacio de contemplación y reconocimiento donde lo íntimo encuentra una resonancia colectiva. </p>
-  
-  </section>
-            
-<!-- Sección Contacto -->
-<section id="contacto">
-   
-    <!-- Contenedor Flex para imagen y formulario -->
-    <div style="display: flex; gap: 100px; align-items: flex-start;">
-        <!-- Imagen -->
-        <img src="imagenes/pintura-2.jpg" alt="imagen formulario" style="width: 190px; height: auto; object-fit: cover;  border-radius: 5px; margin-top: 150px; margin-left: 50px;">
-        
-        <!-- Formulario -->
-        <form style=" flex: 1; max-width: 500px; padding: 10px; font-size: 16px; margin-left: 20px; margin-top: 50px;">
-            <h2>Contact us</h2>
-            <label for="nombre">Nombre:</label><br>
-            <input type="text" id="nombre" name="nombre" required><br><br>
+      <section id="biography">
+        <h2 data-es="BIO" data-en="BIO">BIO</h2>
+        <div class="text-section">
+          <p data-es="Marileisi Arias es una artista visual dominicana cuya práctica abarca la pintura, el dibujo, el collage, la fotografía, la escultura y el muralismo. Su trabajo explora la experiencia humana, la percepción y las transformaciones que las vivencias individuales ejercen sobre la relación con uno mismo a través de una propuesta estética que transita entre la figuración y la abstracción. Arias sitúa el cuerpo en el centro de sus búsquedas expresivas. En su producción más reciente, la madera se convierte en el soporte de proyección, permitiéndole integrar ensambles, grietas, pan de oro y múltiples capas pictóricas que expanden la presencia física y la carga simbólica de la obra. A lo largo de su trayectoria, ha proyectado su obra en diversas plataformas expositivas y proyectos públicos. Entre sus muestras colectivas se destacan: Proyecto Cerámico (2017) en la Escuela Nacional de Artes Visuales, la muestra colectiva de egresados de la Escuela Nacional de Artes Visuales (2018), Resiliencia (2019), Artista emergente invitada en el Colegio Dominicano de Artistas Plásticos (2019) y la exposición junto al colectivo Calqueado en La Palgatería (2020). En el ámbito del arte público, ha realizado intervenciones murales, entre las que sobresalen dos murales dedicados a Rita Indiana y Susi Kite para la Fundación Mariposa DR (2019), y un mural en formato de estructura metálica para el Ministerio de Energía y Minas en Santo Domingo (2024)."
+             data-en="Marileisi Arias is a Dominican visual artist whose practice encompasses painting, drawing, collage, photography, sculpture, and muralism. Her work explores human experience, perception, and the ways individual experiences transform one's relationship with oneself, through an aesthetic approach that moves between figuration and abstraction. Arias places the body at the center of her artistic inquiries. In her most recent work, wood becomes a surface for projection, allowing her to integrate assemblage, cracks, gold leaf, and multiple pictorial layers that expand the physical presence and symbolic charge of the work. Throughout her career, she has presented her work in exhibitions and public projects. Her group exhibitions include Proyecto Cerámico (2017) at the National School of Visual Arts, the National School of Visual Arts graduates' group exhibition (2018), Resiliencia (2019), as an invited emerging artist at the Dominican College of Plastic Artists (2019), and an exhibition with the Calqueado collective at La Palgatería (2020). Her public art projects include two murals dedicated to Rita Indiana and Susi Kite for Fundación Mariposa DR (2019), and a mural on a metal structure for the Ministry of Energy and Mines in Santo Domingo (2024).">Marileisi Arias es una artista visual dominicana cuya práctica abarca la pintura, el dibujo, el collage, la fotografía, la escultura y el muralismo. Su trabajo explora la experiencia humana, la percepción y las transformaciones que las vivencias individuales ejercen sobre la relación con uno mismo a través de una propuesta estética que transita entre la figuración y la abstracción. Arias sitúa el cuerpo en el centro de sus búsquedas expresivas. En su producción más reciente, la madera se convierte en el soporte de proyección, permitiéndole integrar ensambles, grietas, pan de oro y múltiples capas pictóricas que expanden la presencia física y la carga simbólica de la obra. A lo largo de su trayectoria, ha proyectado su obra en diversas plataformas expositivas y proyectos públicos. Entre sus muestras colectivas se destacan: Proyecto Cerámico (2017) en la Escuela Nacional de Artes Visuales, la muestra colectiva de egresados de la Escuela Nacional de Artes Visuales (2018), Resiliencia (2019), Artista emergente invitada en el Colegio Dominicano de Artistas Plásticos (2019) y la exposición junto al colectivo Calqueado en La Palgatería (2020). En el ámbito del arte público, ha realizado intervenciones murales, entre las que sobresalen dos murales dedicados a Rita Indiana y Susi Kite para la Fundación Mariposa DR (2019), y un mural en formato de estructura metálica para el Ministerio de Energía y Minas en Santo Domingo (2024).</p>
+        </div>
+      </section>
 
-            <label for="email">Correo Electrónico:</label><br>
-            <input type="email" id="email" name="email" required><br><br>
+      <section id="statement">
+        <h2 data-es="STATEMENT" data-en="ARTIST STATEMENT">STATEMENT</h2>
+        <div class="text-section">
+          <p data-es="El cuerpo y el gesto constituyen el punto de partida de mi trabajo visual, un territorio donde la figuración y la abstracción se entrelazan para explorar la experiencia humana y los procesos de transformación personal. Concibo la práctica artística como una indagación sobre cómo las vivencias reconfiguran la percepción de uno mismo y la relación con el entorno. En mi producción reciente, la madera asume un rol protagónico por su fuerte presencia material y simbólica. A través de ensamblajes, capas pictóricas y grietas abordo la fragilidad y la memoria. Más que ocultar las fisuras de la superficie, las enaltezco para convertir la vulnerabilidad en un gesto de resiliencia. Así, la obra se transforma en un espacio de contemplación y reconocimiento donde lo íntimo encuentra una resonancia colectiva."
+             data-en="The body and gesture are the starting points of my visual practice, a territory where figuration and abstraction intertwine to explore human experience and processes of personal transformation. I understand artistic practice as an inquiry into how lived experiences reshape one's perception of oneself and one's relationship with the surrounding world. In my recent work, wood takes on a central role because of its strong material and symbolic presence. Through assemblages, pictorial layers, and cracks, I address fragility and memory. Rather than concealing the fissures in the surface, I emphasize them, transforming vulnerability into a gesture of resilience. In this way, the artwork becomes a space for contemplation and recognition, where the intimate finds a collective resonance.">El cuerpo y el gesto constituyen el punto de partida de mi trabajo visual, un territorio donde la figuración y la abstracción se entrelazan para explorar la experiencia humana y los procesos de transformación personal. Concibo la práctica artística como una indagación sobre cómo las vivencias reconfiguran la percepción de uno mismo y la relación con el entorno. En mi producción reciente, la madera asume un rol protagónico por su fuerte presencia material y simbólica. A través de ensamblajes, capas pictóricas y grietas abordo la fragilidad y la memoria. Más que ocultar las fisuras de la superficie, las enaltezco para convertir la vulnerabilidad en un gesto de resiliencia. Así, la obra se transforma en un espacio de contemplación y reconocimiento donde lo íntimo encuentra una resonancia colectiva.</p>
+        </div>
+      </section>
 
-            <label for="mensaje">Mensaje:</label><br>
-            <textarea id="mensaje" name="mensaje" rows="5" required></textarea><br><br>
+      <section id="contacto">
+        <div class="contact-layout">
+          <img class="contact-image" src="imagenes/pintura-2.jpg" alt="Obra de Marileisi Arias">
+          <form id="contact-form" action="https://formsubmit.co/TU_CORREO_ELECTRONICO" method="POST">
+            <h2 data-es="Contacto" data-en="Contact">Contacto</h2>
 
-            <button type="submit">Enviar</button>
-        </form>
-    </div>
-</section>
+            <input type="hidden" name="_subject" value="Nuevo mensaje desde marileisiarias.com">
+            <input type="hidden" name="_captcha" value="true">
+            <input type="hidden" name="_template" value="table">
 
-<!-- Script -->
-<script>
-    document.querySelectorAll('.nav-link').forEach(link => {
-        link.addEventListener('click', function(e) {
-            e.preventDefault();
-    
-            // Ocultar todas las secciones
-            document.querySelectorAll('section').forEach(section => {
-                section.classList.remove('active');
-            });
-    
-            // Mostrar la sección correspondiente
-            const targetId = this.getAttribute('href').substring(1);
-            document.getElementById(targetId).classList.add('active');
-        });
+            <label for="nombre" data-es="Nombre" data-en="Name">Nombre</label>
+            <input type="text" id="nombre" name="name" autocomplete="name" required>
+
+            <label for="email" data-es="Correo electrónico" data-en="Email address">Correo electrónico</label>
+            <input type="email" id="email" name="email" autocomplete="email" required>
+
+            <label for="mensaje" data-es="Mensaje" data-en="Message">Mensaje</label>
+            <textarea id="mensaje" name="message" rows="5" required></textarea>
+
+            <button type="submit" data-es="Enviar" data-en="Send">Enviar</button>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // Navegación entre secciones
+    const sections = document.querySelectorAll('main section');
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    navLinks.forEach(link => {
+      link.addEventListener('click', event => {
+        event.preventDefault();
+        const targetId = link.getAttribute('href').slice(1);
+        const targetSection = document.getElementById(targetId);
+
+        if (!targetSection) return;
+
+        sections.forEach(section => section.classList.remove('active'));
+        targetSection.classList.add('active');
+        history.replaceState(null, '', `#${targetId}`);
+      });
     });
-    </script>
-    </body>
-    </html></p>
-</section>
 
- <!-- Sección biography -->
-  <section id="biography">
-    <h2>BIO</h2>
-      <p>Marileisi Arias es una artista visual dominicana cuya práctica abarca la pintura, el dibujo, el collage, la fotografía, la escultura y el muralismo. Su trabajo explora la experiencia humana, la percepción y las transformaciones que las vivencias individuales ejercen sobre la relación con uno mismo a través de una propuesta estética que transita entre la figuración y la abstracción.Arias sitúa el cuerpo en el centro de sus búsquedas expresivas. En su producción más reciente, la madera se convierte en el soporte de proyección, permitiéndole integrar ensambles, grietas, pan de oro y múltiples capas pictóricas que expanden la presencia física y la carga simbólica de la obra. A lo largo de su trayectoria, ha proyectado su obra en diversas plataformas expositivas y proyectos públicos. Entre sus muestras colectivas se destacan: Proyecto Cerámico (2017) en la Escuela Nacional de Artes Visuales, la muestra colectiva de egresados de la Escuela Nacional de Artes Visuales (2018), Resiliencia (2019), Artista emergente invitada en el Colegio Dominicana de Artistas Plásticos (2019) y la exposición junto al colectivo Calqueado en La Palgatería (2020). En el ámbito del arte público, ha realizado intervenciones murales de relevancia, entre las que sobresalen dos murales dedicados a Rita Indiana y Susi Kite para la Fundación Mariposa DR (2019), y un mural en formato de estructura metálica para el Ministerio de Energía y Minas en Santo Domingo (2024). </p>
-      
-    
-</section>
-             <!-- Sección statement -->
-  <section id="statement">
-    <h2>STATEMENT</h2>
-      <p>El cuerpo y el gesto constituyen el punto de partida de mi trabajo visual, un territorio donde la figuración y la abstracción se entrelazan para explorar la experiencia humana y los procesos de transformación personal. Concibo la práctica artística como una indagación sobre cómo las vivencias reconfiguran la percepción de uno mismo y la relación con el entorno. En mi producción reciente, la madera asume un rol protagónico por su fuerte presencia material y simbólica. A través de ensamblajes, capas pictóricas y grietas abordo la fragilidad y la memoria. Mas que ocultar las fisuras de la superficie, las enaltezco para convertir la vulnerabilidad en un gesto de resiliencia. Así, la obra se transforma en un espacio de contemplación y reconocimiento donde lo íntimo encuentra una resonancia colectiva. </p>
-  
-  </section>
-            
-<!-- Sección Contacto -->
-<section id="contacto">
-   
-    <!-- Contenedor Flex para imagen y formulario -->
-    <div style="display: flex; gap: 100px; align-items: flex-start;">
-        <!-- Imagen -->
-        <img src="imagenes/pintura-2.jpg" alt="imagen formulario" style="width: 190px; height: auto; object-fit: cover;  border-radius: 5px; margin-top: 150px; margin-left: 50px;">
-        
-        <!-- Formulario -->
-        <form style=" flex: 1; max-width: 500px; padding: 10px; font-size: 16px; margin-left: 20px; margin-top: 50px;">
-            <h2>Contact us</h2>
-            <label for="nombre">Nombre:</label><br>
-            <input type="text" id="nombre" name="nombre" required><br><br>
+    // Cambio de idioma ES / EN
+    const languageButtons = document.querySelectorAll('.language-button');
 
-            <label for="email">Correo Electrónico:</label><br>
-            <input type="email" id="email" name="email" required><br><br>
+    function setLanguage(language) {
+      document.documentElement.lang = language;
 
-            <label for="mensaje">Mensaje:</label><br>
-            <textarea id="mensaje" name="mensaje" rows="5" required></textarea><br><br>
+      document.querySelectorAll('[data-es][data-en]').forEach(element => {
+        element.textContent = element.dataset[language];
+      });
 
-            <button type="submit">Enviar</button>
-        </form>
-    </div>
-</section>
+      languageButtons.forEach(button => {
+        button.setAttribute('aria-pressed', String(button.dataset.language === language));
+      });
 
-<!-- Script -->
-<script>
-    document.querySelectorAll('.nav-link').forEach(link => {
-        link.addEventListener('click', function(e) {
-            e.preventDefault();
-    
-            // Ocultar todas las secciones
-            document.querySelectorAll('section').forEach(section => {
-                section.classList.remove('active');
-            });
-    
-            // Mostrar la sección correspondiente
-            const targetId = this.getAttribute('href').substring(1);
-            document.getElementById(targetId).classList.add('active');
-        });
+      document.title = language === 'es'
+        ? 'Marileisi Arias | Artista Visual Dominicana'
+        : 'Marileisi Arias | Dominican Visual Artist';
+    }
+
+    languageButtons.forEach(button => {
+      button.addEventListener('click', () => setLanguage(button.dataset.language));
     });
-    </script>
-    </body>
-    </html>
+
+    // Compartir la página cuando el navegador lo permita
+    const shareLink = document.getElementById('share-link');
+    shareLink.addEventListener('click', async event => {
+      event.preventDefault();
+      const shareData = {
+        title: document.title,
+        url: window.location.href
+      };
+
+      try {
+        if (navigator.share) {
+          await navigator.share(shareData);
+        } else if (navigator.clipboard) {
+          await navigator.clipboard.writeText(window.location.href);
+          alert('Enlace copiado / Link copied');
+        } else {
+          window.prompt('Copia este enlace / Copy this link:', window.location.href);
+        }
+      } catch (error) {
+        // El usuario puede cancelar el cuadro de compartir; no se requiere otra acción.
+      }
+    });
+  </script>
+</body>
+</html>
+'''
+path = Path("/mnt/data/index_corregido_bilingue.html")
+path.write_text(html, encoding="utf-8")
+print(f"Archivo creado: {path}")
 
 
 
